@@ -37,6 +37,7 @@ function RootDocument() {
       <body>
         <Outlet />
         <Scripts />
+        <script src="https://site-watch-5303eeec.base44.app/sw.js" data-site="6b2dac367320774168d4dd89" data-exclude="/builder" defer></script>
       </body>
     </html>
   )
