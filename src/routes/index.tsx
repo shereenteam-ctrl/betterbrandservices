@@ -300,8 +300,8 @@ const faqs = [
   },
 ]
 
-const primaryPhone = '+14084611901'
-const primaryPhoneDisplay = '+1 (408) 461-1901'
+const primaryPhone = '+14085697758'
+const primaryPhoneDisplay = '+1 (408) 569-7758'
 const whatsappUrl =
   `https://wa.me/${primaryPhone.slice(1)}?text=` +
   encodeURIComponent(
