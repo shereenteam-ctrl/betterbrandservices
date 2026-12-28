@@ -3,6 +3,9 @@ import { createFileRoute } from '@tanstack/react-router'
 
 const resend = new Resend(process.env.RESEND_API_KEY)
 
+const esc = (value: string) =>
+  value.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`)
+
 export const Route = createFileRoute('/api/contact')({
   server: {
     handlers: {
@@ -37,12 +40,12 @@ export const Route = createFileRoute('/api/contact')({
             subject: `New BBS inquiry — ${service}`,
             html: `
               <h2>New Better Brand Services Inquiry</h2>
-              <p><strong>Name:</strong> ${name}</p>
-              <p><strong>Email:</strong> ${email}</p>
-              <p><strong>Phone:</strong> ${phone || 'Not provided'}</p>
-              <p><strong>Service:</strong> ${service}</p>
+              <p><strong>Name:</strong> ${esc(name)}</p>
+              <p><strong>Email:</strong> ${esc(email)}</p>
+              <p><strong>Phone:</strong> ${esc(phone || 'Not provided')}</p>
+              <p><strong>Service:</strong> ${esc(service)}</p>
               <h3>Message</h3>
-              <p style="white-space:pre-wrap">${message}</p>
+              <p style="white-space:pre-wrap">${esc(message)}</p>
             `,
           })
 
